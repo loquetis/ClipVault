@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="app-token" content="__APP_TOKEN__">
+  <title>ClipVault</title>
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="app.css">
+  <script src="core.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><div class="name">ClipVault</div><p class="subtitle">Private clipboard history</p></div>
+      <nav aria-label="Sections"><ul class="nav-list">
+        <li><button type="button" class="nav-btn active" data-view="history">History <span class="count" id="n-items"></span></button></li>
+        <li><button type="button" class="nav-btn" data-view="settings">Settings &amp; privacy</button></li>
+      </ul></nav>
+      <div class="side-status" role="status" aria-live="polite"><div class="label">Status</div><div id="side-text" class="small muted">Starting…</div></div>
+      <button type="button" id="btn-pause" class="side-btn">Pause recording</button>
+      <div class="settings-block">
+        <label for="theme">Theme</label>
+        <select id="theme"><option value="dark">Dark</option><option value="light">Light</option><option value="green">Green</option><option value="amber">Amber</option><option value="blue">Blue</option><option value="mono">Mono</option></select>
+      </div>
+    </aside>
+    <main id="main" tabindex="-1">
+      <header class="topbar"><h1 id="view-title">History</h1><div id="status" class="status" role="status" aria-live="polite"></div></header>
+      <section id="view" class="view">
+
+        <div id="v-history" class="stack">
+          <div id="banners" class="stack tight"></div>
+          <div id="cards" class="cards"></div>
+          <div class="toolbar">
+            <input type="search" id="q" class="wide grow" placeholder="Search your clipboard history…" aria-label="Search history" autocomplete="off" spellcheck="false" maxlength="200">
+            <div class="chips" role="group" aria-label="Filter">
+              <button type="button" class="chip on" data-kind="">All</button><button type="button" class="chip" data-kind="text">Text</button><button type="button" class="chip" data-kind="image">Images</button><button type="button" class="chip" data-kind="pinned">Pinned</button>
+            </div>
+            <button type="button" id="btn-clear" class="danger">Clear all…</button>
+          </div>
+          <div class="split">
+            <div class="panel list-panel"><ul id="list" class="clips"></ul><div id="empty" class="empty muted center" hidden></div><div class="center"><button type="button" id="btn-more" hidden>Show more</button></div></div>
+            <div class="panel detail" id="detail"><div class="muted small center pad">Select an item to see all of it.</div></div>
+          </div>
+        </div>
+
+        <div id="v-settings" class="stack" hidden>
+          <div class="panel">
+            <h2>What is kept</h2>
+            <div class="grid2">
+              <label class="field"><span>Keep at most</span><select id="o-max_items"><option value="100">100 items</option><option value="250">250 items</option><option value="500">500 items</option><option value="1000">1,000 items</option><option value="2000">2,000 items</option></select></label>
+              <label class="field"><span>Delete after</span><select id="o-max_age_days"><option value="1">1 day</option><option value="7">7 days</option><option value="30">30 days</option><option value="90">90 days</option><option value="365">1 year</option><option value="0">Never (only the item limit)</option></select></label>
+              <label class="field"><span>Longest text to keep</span><select id="o-max_text_kb"><option value="32">32 KB</option><option value="128">128 KB</option><option value="512">512 KB</option><option value="2048">2 MB</option></select></label>
+              <label class="field"><span>Largest image to keep</span><select id="o-max_image_mb"><option value="2">2 MB</option><option value="5">5 MB</option><option value="10">10 MB</option><option value="25">25 MB</option><option value="50">50 MB</option></select></label>
+              <label class="field"><span>Total size limit</span><select id="o-max_total_mb"><option value="50">50 MB</option><option value="200">200 MB</option><option value="500">500 MB</option><option value="1000">1 GB</option></select></label>
+            </div>
+            <p class="small muted">Pinned items are never deleted by these limits.</p>
+            <label class="check"><input type="checkbox" id="o-capture_images"> Record copied images</label>
+            <label class="check"><input type="checkbox" id="o-skip_sensitive"> Skip anything that looks like a password, secret key or card number</label>
+            <label class="check"><input type="checkbox" id="o-autostart"> Start ClipVault with Windows (in the tray, no window)</label>
+            <p class="small warn" id="auto-err"></p>
+          </div>
+          <div class="panel">
+            <h2>Privacy</h2>
+            <ul class="plain">
+              <li>History is stored only on this PC, in <code id="data-dir"></code>, encrypted with Windows DPAPI for your Windows account. Other accounts and other PCs cannot read it.</li>
+              <li>Anything a program marks as private is never read or stored. Password managers do this with the clipboard formats <code>ExcludeClipboardContentFromMonitorProcessing</code> and <code>CanIncludeInClipboardHistory</code>.</li>
+              <li>Text that looks like a password, token, private key or card number is skipped (only the reason is counted, never the text). This is a best-effort check, so keep using your password manager's own clipboard clearing.</li>
+              <li>Files copied in Explorer and other formats are ignored. Pausing is not remembered: ClipVault records again after a restart.</li>
+              <li>Closing this window does not stop recording. Use the tray icon menu or the button below to quit.</li>
+            </ul>
+            <div class="toolbar"><button type="button" id="btn-quit">Quit ClipVault</button></div>
+          </div>
+        </div>
+
+      </section>
+    </main>
+  </div>
+  <div id="modal-root"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
