@@ -10,3 +10,7 @@ Private, searchable clipboard history for text and images. Lives in the tray, st
 - **Run:** `ClipVault.exe` (`--background` starts tray-only, `--no-window`, `--port N`). Build: `build.ps1` (PyInstaller one-file, windowed; edit the venv path at the top).
 - **Tests:** `python tests/test_engine.py`, `tests/test_server.py`, `tests/uitest.py` (Playwright); `tests/test_windows.py` checks real DPAPI and the real clipboard on Windows (it backs up and restores your clipboard, and skips the clipboard part if it holds anything other than plain text).
 - **Not code-signed.** SmartScreen may warn.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md).
