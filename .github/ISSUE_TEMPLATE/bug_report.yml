@@ -1,0 +1,69 @@
+name: Bug report
+description: Report a problem with ClipVault
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Please fill in as much detail as you can.
+        Do **not** use this form for security vulnerabilities; see the [security policy](https://github.com/loquetis/ClipVault/security/policy).
+  - type: input
+    id: version
+    attributes:
+      label: ClipVault version
+      description: Shown in the app, or the release you installed (for example 1.0.0).
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: OS / platform
+      description: ClipVault is a Windows tray app. Include the Windows version if you can.
+      options:
+        - Windows 11
+        - Windows 10
+        - Other Windows
+        - Other / not Windows
+    validations:
+      required: true
+  - type: input
+    id: os_version
+    attributes:
+      label: OS version
+      description: For example Windows 11 24H2 or the output of `winver`.
+      placeholder: "Windows 11 24H2"
+    validations:
+      required: false
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: What did you do, in order?
+      placeholder: |
+        1. Start ClipVault
+        2. Copy ...
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / screenshots
+      description: Paste relevant lines from `%APPDATA%\ClipVault\clipvault.log` (or `CLIPVAULT_DATA`) and attach screenshots if they help. Remove clipboard contents you do not want to share.
+      render: shell
+    validations:
+      required: false
