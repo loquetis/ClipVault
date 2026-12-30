@@ -14,3 +14,7 @@ Private, searchable clipboard history for text and images. Lives in the tray, st
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## License
+
+MIT, see [LICENSE](LICENSE).
